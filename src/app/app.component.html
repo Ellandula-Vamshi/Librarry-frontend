@@ -1,0 +1,63 @@
+<div class="container">
+  <header>
+    <h1>Library Application</h1>
+    <p>Add, edit, delete, list, and search books by title or author.</p>
+  </header>
+
+  <section class="card">
+    <h2>{{ editingBookId ? 'Edit Book' : 'Add Book' }}</h2>
+
+    <form (ngSubmit)="saveBook()" #form="ngForm" class="book-form">
+      <input name="title" [(ngModel)]="bookForm.title" placeholder="Book title" required />
+      <input name="author" [(ngModel)]="bookForm.author" placeholder="Author" required />
+      <input name="isbn" [(ngModel)]="bookForm.isbn" placeholder="ISBN" />
+      <input name="publishedYear" [(ngModel)]="bookForm.publishedYear" type="number" placeholder="Published year" />
+
+      <div class="actions">
+        <button type="submit">{{ editingBookId ? 'Update Book' : 'Add Book' }}</button>
+        <button type="button" class="secondary" (click)="resetForm()" *ngIf="editingBookId">Cancel</button>
+      </div>
+    </form>
+
+    <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </section>
+
+  <section class="card">
+    <h2>Books</h2>
+
+    <div class="search-box">
+      <input [(ngModel)]="searchText" placeholder="Search by title or author" (keyup.enter)="searchBooks()" />
+      <button (click)="searchBooks()">Search</button>
+      <button class="secondary" (click)="clearSearch()">Clear</button>
+    </div>
+
+    <table *ngIf="books.length > 0; else noBooks">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Author</th>
+          <th>ISBN</th>
+          <th>Year</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let book of books">
+          <td>{{ book.title }}</td>
+          <td>{{ book.author }}</td>
+          <td>{{ book.isbn || '-' }}</td>
+          <td>{{ book.publishedYear || '-' }}</td>
+          <td>
+            <button class="small" (click)="editBook(book)">Edit</button>
+            <button class="small danger" (click)="deleteBook(book.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #noBooks>
+      <p>No books found.</p>
+    </ng-template>
+  </section>
+</div>
